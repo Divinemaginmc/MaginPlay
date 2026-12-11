@@ -1,0 +1,7 @@
+{
+  "colors": { "accent": "#4FD1C5", "surface": "#101318" },
+  "frame": "poster",
+  "curtainMs": 500,
+  "portrait": { "columns": 3, "heroHeightDp": 220 },
+  "landscape": { "columns": 5, "heroHeightDp": 160 }
+}

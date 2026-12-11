@@ -1,0 +1,35 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# --- android-batch: standardized ignore rules ---
+.kotlin/
+.idea/
+app/release/
+**/release/
+*.apk
+*.aab
+*.dm
+**/mapping.txt
+.artifacts/
+.refact/
+*.artifact.md
+__pycache__/
+*.jks
+*.keystore
+keystore.properties
+secrets.*
+.env
+# --- end android-batch ---
