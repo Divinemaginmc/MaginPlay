@@ -1,87 +1,25 @@
-# OpenArcade
+# MaginPlay
 
-![Version](https://img.shields.io/badge/version-1.0.2-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Android](https://img.shields.io/badge/Android-6.0%2B-brightgreen)
-[![Donate via Liberapay](https://img.shields.io/liberapay/receives/kys0ff.svg?logo=liberapay)](https://liberapay.com/kys0ff/donate)
+**MaginPlay** is an open-source, game-first Android shelf and minimal Home screen built for phones with **4 GB of RAM**. Most launchers drown your screen in widgets, notification dots, and gesture clutter. Most game hubs waste memory on video trailers and fake "RAM booster" toggles that do nothing. MaginPlay aims for a sharper lane: bold cover art, fast launches, and zero noise.
 
-OpenArcade is a sophisticated, arcade-inspired game launcher meticulously crafted for Android. It
-serves as a centralized command center for your entire mobile gaming collection, blending a refined
-aesthetic with powerful customization and deep play-time insights.
+Instead of inventing package lookup and shelf plumbing from scratch, MaginPlay stands on **OpenArcade**. Games sit front and center while everyday apps tuck cleanly into a `Utilities` drawer—so games stay off your normal home screen without fighting One UI Home or chasing fragile app-cloner hacks.
 
-## Recent Changes (1.0.2)
+## What Makes It Different
 
-- **Fast Launch**: New "Skip Game Details" toggle for immediate gaming.
-- **Tag Management**: Easier library organization via context menus.
-- **Infrastructure**: Major architectural refactor to feature-based modules for better performance.
-- **Licenses**: New dynamic open-source attribution screen.
+- **High visual impact, low memory cost:** One focused hero backdrop, a static poster grid, and a `Palette` accent tint pulled only from the active cover.
+- **Portrait and landscape from one file:** Switch between `3` portrait columns and `5` landscape columns through `app/src/main/assets/maginplay/theme.json` instead of maintaining two layouts.
+- **Honest customization:** Pair custom local posters and backdrops with a short launch curtain, `offline` / `controller` / `unfinished` tags, and a 1-line "next step" note.
+- **Real APK handling:** Catalog `.apk` files, inspect metadata, and hand installs to Android's normal installer—no broken virtual containers.
+- **Cloud-compiled APKs:** Builds run in GitHub Actions so everything ships from a phone without a desktop rig.
 
-## Core Features
+## How It Fits the Magin Set
 
-- **Intelligent Game Discovery**: Seamlessly identifies and aggregates all installed titles into a
-  unified, high-performance library.
-- **Granular Categorization**: Organize your collection with precision using bespoke categories
-  tailored to your gaming habits.
-- **Advanced Play-time Analytics**: Gain profound insights into your gaming patterns with
-  comprehensive, data-driven usage statistics.
-- **Bespoke Personalization**: Complete creative control over your library, allowing you to redefine
-  game titles and curate custom iconography.
-- **Immersive Dynamic Theming**: An adaptive interface that extracts the essence of your game
-  artwork to create a cohesive, color-aware visual experience.
-- **High-Fidelity Navigation**: Experience fluid, cinematic transitions as you move between the
-  library, deep-dive detail views, and system settings.
+MaginPlay stays focused on starting games fast. Validate `theme.json` tweaks in **MaginX**, and send short session notes ("beat chapter 2") to **MaginMemory** through Android's normal Share sheet instead of wiring heavy bridges.
 
-## Technical Architecture
+## Project Status
 
-OpenArcade leverages a cutting-edge technical stack to ensure performance, stability, and
-maintainability:
+MaginPlay is in early setup: locking down a green debug APK baseline first, then adding `HOME` + `Utilities` together, reading `theme.json`, and layering local covers and the launch curtain one commit at a time.
 
-- **[Jetpack Compose](https://developer.android.com/jetpack/compose)** - Powers a fully declarative,
-  reactive UI layer for maximum responsiveness.
-- **[Koin](https://insert-koin.io/)** - Facilitates a lightweight and efficient dependency injection
-  framework.
-- **[Room](https://developer.android.com/training/data-storage/room)** - Provides a robust,
-  ACID-compliant local database for managing extensive game data and analytics.
-- **[Voyager](https://voyager.adriel.cafe/)** - Implements a pragmatic and flexible navigation
-  architecture specifically designed for Compose.
-- **[Coil](https://coil-kt.github.io/coil/)** - Ensures high-performance, lifecycle-aware image
-  loading and caching.
-- **[Kotlin Coroutines & Flow](https://kotlinlang.org/docs/coroutines-overview.html)** - Drives
-  asynchronous operations and reactive data streams for a non-blocking user experience.
-- **[Palette API](https://developer.android.com/develop/ui/views/graphics/palette)** - Delivers a
-  modern design language with sophisticated color extraction for dynamic interface adaptation.
+## License & Attribution
 
-## Getting Started
-
-### Prerequisites
-
-- Android Studio Ladybug (or newer)
-- Android SDK 37 (Target)
-- Minimum Android Version: Android 6.0 (API 23)
-
-### Development Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/kys0ff/OpenArcade.git
-   ```
-2. Open the project in Android Studio.
-3. Synchronize the project with Gradle files.
-4. Deploy the `app` module to a target device or emulator.
-
-## Releases
-
-- **[1.0.2](https://github.com/kys0ff/OpenArcade/releases/tag/v1.0.2)** - Architecture refactor, fast-launch settings, and enhanced tag management.
-- **[1.0.0](https://github.com/kys0ff/OpenArcade/releases/tag/v1.0.0)** - The inaugural release
-  featuring core library management, automated play-time tracking, and adaptive dynamic theming.
-
-## Support & Donation
-
-If you find OpenArcade useful, please consider supporting the project:
-
-- **Liberapay**: [Donate to kys0ff](https://liberapay.com/kys0ff/donate)
-
-## License
-
-This project is licensed under the MIT License. Detailed terms can be found in
-the [LICENSE](LICENSE) file.
+MaginPlay builds on **OpenArcade** and keeps its **MIT** `LICENSE` and copyright notices intact.
