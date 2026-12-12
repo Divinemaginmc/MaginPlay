@@ -1,9 +1,5 @@
-OpenArcade is a modern, open-source game arcade application for Android.
+Magin-play puts your games first with a responsive Home screen and game library for portrait and landscape.
 
-Designed with simplicity and performance in mind, it provides a unified interface to discover, manage, and play your favorite games. Built using Jetpack Compose, it offers a beautiful and intuitive user experience.
+Browse installed games and apps, favorite titles, add web shortcuts, customize artwork, and keep play notes. Explore eight offline arcade mini-games and gaming gadgets including a timer, controller tester, soundscapes, reaction test, and scoreboard.
 
-Features:
-- Seamless game discovery and management.
-- Beautiful Arcade user interface.
-- Open-source and privacy-focused.
-- Fast and lightweight.
+Choose Magin-play as your default Home app in Android settings. Usage access is optional and enables Android playtime information. Built on OpenArcade.

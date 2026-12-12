@@ -1,0 +1,164 @@
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Sora;src:url(../fonts/sora.woff2) format('woff2');font-weight:100 800;font-display:swap}
+
+:root {
+  color-scheme:dark;
+  --base:#0b0c10;
+  --accent:#ff572d;
+  --text:#fbfbfd;
+  --muted:#afb0ba;
+  --line:#ffffff1c;
+  --surface:#1a1b21;
+  --pad:5vw;
+  --gap:clamp(14px,1.35vw,28px);
+  --head:clamp(80px,11vh,122px);
+  --foot:clamp(68px,8.7vh,92px);
+  --nav-size:clamp(14px,1.1vw,18px);
+  --touch:clamp(38px,3vw,50px);
+  --heading:Sora,Inter,sans-serif;
+  --ease:cubic-bezier(.2,.72,.16,1);
+  --land-cols:5;
+  --port-cols:3;
+  font-family:Inter,Roboto,Arial,sans-serif;
+  font-size:16px;
+  color:var(--text);
+  background:var(--base);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
+  -webkit-text-size-adjust:100%;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html, body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none }
+body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); user-select:none; -webkit-user-select:none }
+#shell { position:relative; isolation:isolate; height:100%; display:flex; flex-direction:column }
+#view { flex:1 1 auto; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#ffffff29 transparent; scrollbar-gutter:auto }
+h1, h2, h3, p { margin:0 }
+h1, h2, h3 { font-family:var(--heading); font-weight:640; letter-spacing:-.04em; line-height:1.2 }
+h2 { font-size:clamp(21px,1.72vw,30px) }
+h3 { font-size:18px }
+img { display:block; -webkit-user-drag:none; pointer-events:none }
+button, input, select, textarea { font:inherit; color:inherit }
+button, select { cursor:pointer; touch-action:manipulation }
+button { display:inline-flex; align-items:center; justify-content:center; padding:0; gap:.6em; border:0; background:none; color:inherit; transition:color .2s, background-color .2s, transform .2s var(--ease), box-shadow .2s, opacity .2s; font-weight:550 }
+button:active { transform:scale(.955) }
+button:disabled { cursor:default; opacity:.4 }
+:focus { outline:none }
+:focus-visible, .focus-pad { outline:2px solid var(--text); outline-offset:3px }
+svg { flex:none }
+.icon { width:1.35em; height:1.35em; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.icon-btn { height:var(--touch); width:var(--touch); border-radius:50%; flex:none }
+.btn { min-height:44px; padding:0 20px; font-size:14px; border-radius:99px; white-space:nowrap; font-weight:650 }
+.primary { color:white; background:var(--accent); box-shadow:0 6px 24px -9px var(--accent) }
+.primary .i-play, .liked .i-heart { fill:currentColor }
+.soft { background:#ffffff12; border:1px solid #ffffff0d }
+.glass, .round { border:1px solid #ffffff40; background-color:#ffffff12 }
+.round { background:none; border-color:#ffffff2e }
+.liked { color:var(--accent) }
+.separator { height:1.3em; width:1px; background:#ffffff38 }
+.empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; min-height:250px; text-align:center; width:100% }
+.empty p { color:var(--muted); font-size:14px; line-height:1.5; max-width:36ch }
+.still *, .still *::before, .still *::after { animation-duration:.001ms!important; transition-duration:.001ms!important; scroll-behavior:auto!important }
+@media (hover:hover) {
+  button:hover { color:var(--text) }
+  .icon-btn:hover, .soft:hover { background-color:#ffffff23 }
+  .primary:hover { filter:brightness(1.09); transform:translateY(-2px) }
+}
+
+/* Navigation stays on screen when the library scrolls. */
+#topbar, #statusbar, nav, #actions, #system, #hints, #hints span, #system .power { display:flex; align-items:center; flex:none }
+#topbar { height:var(--head); margin:0 var(--pad); justify-content:space-between; font-size:var(--nav-size); z-index:2 }
+.brand { font:760 clamp(22px,1.7vw,32px) var(--heading); letter-spacing:-.067em; gap:.39em; flex:none; white-space:nowrap }
+.brand svg { width:1.8em; color:var(--accent) }
+nav { gap:clamp(26px,3vw,62px) }
+nav button { height:2.9em; gap:.57em; position:relative; color:#e6e5e6; font-weight:550 }
+nav button::after { content:''; position:absolute; height:3px; border-radius:8px; bottom:-.25em; left:0; right:0; background:var(--accent); opacity:0; transform:scaleX(.2); transition:opacity .18s,transform .26s var(--ease) }
+nav button[aria-current]::after { transform:scaleX(1); opacity:1 }
+nav button[aria-current], nav button:hover { color:white }
+nav button[aria-current] { font-weight:680 }
+nav button[aria-current] .icon { color:var(--accent); stroke-width:2.3 }
+#actions { gap:clamp(5px,.78vw,20px) }
+#actions .icon { width:1.43em; height:1.43em; stroke-width:2 }
+#actions .separator { height:1.7em; margin:0 .65em 0 .3em }
+#actions .dot, .avatar { position:relative }
+.avatar img { width:100%; height:100%; border-radius:inherit; object-fit:cover }
+.avatar { width:calc(var(--touch) + 1px); aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 1.5px #ffffff72 }
+.avatar::after, #actions .dot::after { position:absolute; content:''; border-radius:100%; background:#55e591; right:-1px; bottom:-1px; border:2px solid #17171a; width:23%; aspect-ratio:1 }
+.avatar.offline::after { background:#919297 }
+#actions .dot::after { width:17%; top:17%; right:20%; bottom:auto; background:var(--accent); border-width:1px }
+#statusbar { height:var(--foot); margin:0 var(--pad); justify-content:space-between; border-top:1px solid #ffffff1a; color:#e1e1e4; font-size:clamp(13px,1vw,17px); font-weight:520 }
+#system { gap:1.15em }
+#system time { font-size:1.06em; font-weight:610; font-variant-numeric:tabular-nums }
+#system .icon { width:1.4em; height:1.4em; stroke-width:2.2 }
+#system .power { gap:.5em }
+#system .power .icon { width:1.69em; height:1.69em; stroke-width:1.75 }
+#hints { gap:2em; color:#c1c1ca; font-size:.96em }
+#hints .icon-btn { margin:0 -.6em 0 -.7em }
+#hints span, #hints button { gap:.65em; font-weight:500 }
+#hints .separator { background:var(--line); height:1.6em }
+kbd { display:inline-grid; place-items:center; border:1px solid #ffffff44; border-radius:5px; font-size:.88em; font-family:inherit; font-weight:620; color:#eeeeF1; min-width:1.95em; height:1.85em; padding:0 .35em; background:#ffffff09 }
+kbd .icon { width:1.15em; height:1.15em; stroke-width:2.25 }
+.arrow-pair kbd:first-child { margin-right:-.38em }
+#toast { display:flex; align-items:center; gap:10px; position:fixed; z-index:12; bottom:calc(var(--foot) + 12px); right:var(--pad); pointer-events:none; opacity:0; transform:translateY(12px); background:#26272d; border:1px solid var(--line); border-radius:14px; padding:15px 20px; box-shadow:0 12px 36px #0006; font-size:14px; transition:all .22s var(--ease); max-width:88vw }
+#toast .icon { color:var(--accent) }
+#toast.visible { opacity:1; transform:none }
+
+@media (max-width:1100px) {
+  :root { --pad:4.2vw; --nav-size:14px; --touch:36px; --head:80px; --foot:64px }
+  nav { gap:2.5vw }
+  #actions { gap:2px }
+}
+@media (max-width:940px) {
+  :root { --nav-size:13px; --pad:4vw }
+  .brand { font-size:20px }
+  nav { gap:2.3vw }
+  #actions .separator { margin:0 12px 0 6px }
+  #hints { gap:14px }
+}
+@media (max-width:855px) and (orientation:landscape) {
+  nav button .icon { display:none }
+}
+@media (orientation:portrait), (max-width:640px) and (min-height:525px) {
+  :root { --pad:5.4vw; --head:clamp(68px,10vh,90px); --foot:clamp(64px,9vh,84px); --touch:clamp(36px,6vw,44px); --nav-size:15px }
+  #shell { padding-bottom:var(--foot) }
+  #statusbar { display:none }
+  .brand { font-size:clamp(19px,3.8vw,24px) }
+  nav { position:absolute; bottom:0; left:0; right:0; padding:0 calc(var(--pad) * .4); gap:0; justify-content:space-around; border-top:1px solid var(--line); height:var(--foot); background:var(--base) }
+  nav button { flex:1; font-size:clamp(11px,2.4vw,14px); flex-direction:column; height:100%; color:#a0a1ac; gap:5px }
+  nav button[aria-current] { color:var(--accent) }
+  nav button .icon { width:1.85em; height:1.85em }
+  nav button::after { display:none }
+  #actions { gap:clamp(0px,.6vw,10px) }
+  #actions .separator { display:none }
+  .avatar { margin-left:8px; width:calc(var(--touch) - 2px) }
+  #actions .icon { width:1.34em; height:1.34em }
+  #toast { right:50%; transform:translate(50%,12px); width:max-content }
+  #toast.visible { transform:translate(50%,0) }
+}
+@media (max-height:620px) and (orientation:landscape) {
+  :root { --head:clamp(54px,13.4vh,72px); --foot:0px; --pad:4vw; --nav-size:clamp(12px,1.6vw,14px); --touch:34px; --gap:13px }
+  #statusbar { display:none }
+  nav button::after { bottom:0; height:2px }
+  .brand { font-size:clamp(16px,2.35vw,23px) }
+}
+@media (max-width:700px) and (orientation:landscape) and (max-height:524px) {
+  .brand { font-size:0 }
+  .brand svg { width:34px }
+  #actions .separator { display:none }
+  #actions .avatar { width:28px; margin-left:5px }
+  nav { gap:3vw }
+}
+@media (max-width:370px) {
+  :root { --pad:4vw; --touch:32px }
+  .brand { font-size:17px }
+}
+.light-accent .primary { color:#121216 }
+@media (max-width:1140px) and (orientation:landscape) {
+  .android nav button .icon { display:none }
+}
+@media (max-width:775px) and (orientation:landscape) {
+  .android nav { gap:1.8vw }
+  .android .brand { font-size:0 }
+  .android .brand svg { width:36px }
+}

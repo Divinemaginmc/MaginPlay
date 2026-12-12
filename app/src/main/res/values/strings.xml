@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">OpenArcade</string>
+    <string name="app_name">Magin-play</string>
     <string name="category_game">Game</string>
     <string name="category_undefined">Unknown</string>
     <string name="category_installed">Installed</string>
@@ -10,7 +10,7 @@
     <string name="no_games_subtitle">Install a game or try a different filter.</string>
     <string name="filter_all">All Games</string>
     <string name="permission_required_title">Usage Stats Required</string>
-    <string name="permission_required_desc">To track play time and show recent activity, OpenArcade needs usage access permission.</string>
+    <string name="permission_required_desc">To track play time and show recent activity, Magin-play needs usage access permission.</string>
     <string name="grant_access">Grant Access</string>
     <string name="system_status">System Status</string>
     <string name="battery">Battery</string>

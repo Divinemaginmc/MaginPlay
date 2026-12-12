@@ -1,0 +1,26 @@
+name: Android debug APK
+on:
+  push:
+    branches: ['arena/d32d9cff-maginplay']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magin-play-debug
+          path: app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

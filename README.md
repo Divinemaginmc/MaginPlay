@@ -1,25 +1,23 @@
-# MaginPlay
+# Magin-play
 
-**MaginPlay** is an open-source, game-first Android shelf and minimal Home screen built for phones with **4 GB of RAM**. Most launchers drown your screen in widgets, notification dots, and gesture clutter. Most game hubs waste memory on video trailers and fake "RAM booster" toggles that do nothing. MaginPlay aims for a sharper lane: bold cover art, fast launches, and zero noise.
+Magin-play is a game-first Android Home app and library, built on the open-source OpenArcade project. Its responsive dashboard works in portrait and landscape and puts a quick-play shelf, installed games and gaming tools within reach.
 
-Instead of inventing package lookup and shelf plumbing from scratch, MaginPlay stands on **OpenArcade**. Games sit front and center while everyday apps tuck cleanly into a `Utilities` drawer—so games stay off your normal home screen without fighting One UI Home or chasing fragile app-cloner hacks.
+## What is included
 
-## What Makes It Different
+- A visual Home shelf, searchable library, favorites, custom tags, notes, cover/backdrop imports, and HTTPS game shortcuts. Images and preferences stay on the device.
+- An Android app drawer, installed-game discovery and a link to the original OpenArcade library manager. Android controls the default Home app; choose Magin-play in **Settings → Default home app** if desired.
+- Eight small offline arcade games with local scores, play sessions and trophies. They are original mini-games, not the commercial games their artwork may evoke.
+- A session timer, game shuffle, input tester, ambient sounds, reaction test, journal, local scoreboard and device monitor. Timer reminders appear inside Magin-play when it is open or resumed; they are not background system notifications.
+- Touch, keyboard and gamepad navigation. On Home, use left/right to select, Enter to play, X for details, slash to search and Q/E to switch sections. Controls can also be viewed from Gadgets.
 
-- **High visual impact, low memory cost:** One focused hero backdrop, a static poster grid, and a `Palette` accent tint pulled only from the active cover.
-- **Portrait and landscape from one file:** Switch between `3` portrait columns and `5` landscape columns through `app/src/main/assets/maginplay/theme.json` instead of maintaining two layouts.
-- **Honest customization:** Pair custom local posters and backdrops with a short launch curtain, `offline` / `controller` / `unfinished` tags, and a 1-line "next step" note.
-- **Real APK handling:** Catalog `.apk` files, inspect metadata, and hand installs to Android's normal installer—no broken virtual containers.
-- **Cloud-compiled APKs:** Builds run in GitHub Actions so everything ships from a phone without a desktop rig.
+Installed-app and usage statistics depend on Android package visibility and optional Usage Access. Web shortcuts open in an external browser; the launcher does not expose its native bridge to those pages. Imported art is stored in the local WebView/browser database; clearing app data removes it. Android package icons are provided locally. The browser preview shows the dashboard and arcade but cannot access Android apps or device settings.
 
-## How It Fits the Magin Set
+## Development
 
-MaginPlay stays focused on starting games fast. Validate `theme.json` tweaks in **MaginX**, and send short session notes ("beat chapter 2") to **MaginMemory** through Android's normal Share sheet instead of wiring heavy bridges.
+For the browser preview, run `npm start` and open the printed URL. Run the pure library tests with `npm test` (Node.js required). The dashboard is in `app/src/main/assets/maginplay/`; its `theme.json` controls basic theme and grid settings.
 
-## Project Status
+The Android app uses the Gradle wrapper and the Android SDK. Use a JDK and SDK compatible with the versions declared in the Gradle configuration, then run `./gradlew assembleDebug` or open the project in Android Studio. The launchable Home activity hosts only bundled dashboard assets at a local HTTPS origin and routes platform operations through a restricted bridge. The original Compose manager remains available from dashboard settings. Android build and on-device behavior should be verified on a device before distributing an APK.
 
-MaginPlay is in early setup: locking down a green debug APK baseline first, then adding `HOME` + `Utilities` together, reading `theme.json`, and layering local covers and the launch curtain one commit at a time.
+## License and attribution
 
-## License & Attribution
-
-MaginPlay builds on **OpenArcade** and keeps its **MIT** `LICENSE` and copyright notices intact.
+Magin-play builds on **OpenArcade** and retains its MIT `LICENSE` and copyright notices. Third-party font and icon licenses are included with the dashboard assets.

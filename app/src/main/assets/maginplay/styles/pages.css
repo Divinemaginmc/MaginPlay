@@ -1,0 +1,133 @@
+.page { padding:clamp(20px,4vh,52px) var(--pad) 38px; animation:enter .25s var(--ease); margin:auto; max-width:2100px }
+.page-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:clamp(19px,3.1vh,38px) }
+.page-heading h1 { font-size:clamp(27px,2.55vw,54px); font-weight:660; letter-spacing:-.05em; display:flex; align-items:center; gap:.47em }
+.page-heading .btn { min-width:0; max-width:44%; overflow:hidden; text-overflow:ellipsis }
+.count { font:600 15px Inter,sans-serif; display:inline-grid; place-items:center; padding:0 9px; min-width:30px; height:30px; color:#d1d1da; background:#ffffff14; border-radius:11px; letter-spacing:-.03em }
+.filters,.filter-tabs,.filter-tools,.select-control { display:flex; align-items:center; gap:10px; flex:none }
+.filters { justify-content:space-between; gap:12px; margin-bottom:24px; flex-wrap:wrap }
+.filter-tabs { overflow-x:auto; max-width:100%; scrollbar-width:none; padding:5px; margin:-5px }
+.chip { padding:0 17px; min-height:37px; color:#c8c7cf; border-radius:100px; font-size:14px; font-weight:560; background:#ffffff10; white-space:nowrap; flex:none }
+.chip[aria-pressed=true] { color:var(--base); background:var(--text) }
+.filter-tools { font-size:13px; color:#dad9df; font-weight:530; --touch:37px }
+.select-control { position:relative; padding:0 13px; border-radius:10px; height:var(--touch); background:#ffffff0b; border:1px solid var(--line) }
+.select-control.active { border-color:var(--accent) }
+.select-control .i-chevron-down { width:1em; height:1em }
+.select-control select { background-color:transparent; border:0; appearance:none; -webkit-appearance:none; flex:1; max-width:9em; width:auto; padding:0; height:100% }
+.select-control option { background:#24242a; color:white }
+.select-control select::after { content:'' }
+.select-control:focus-within { outline:2px solid white }
+.filter-tools .icon-btn { border-radius:11px }
+.library-games { display:grid; grid-template-columns:repeat(var(--land-cols),minmax(0,1fr)); gap:25px var(--gap) }
+.game-card { min-width:0; position:relative; border-radius:15px; transition:background .2s }
+.art-button { width:100%; flex-direction:column; align-items:stretch; text-align:left; gap:14px; border-radius:inherit }
+.art-button .cover { width:100%; aspect-ratio:.82; height:auto; box-shadow:0 6px 16px #0002 }
+.art-button .cover-img { object-position:50% center }
+.art-button .cover::after { background:linear-gradient(to top,#000e,transparent 44%) }
+.game-card .placeholder .app-icon { width:54% }
+.card-caption { margin:0 38px 0 2px }
+.card-caption b, .card-caption small, .item-row b, .item-row small, .challenge b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.card-caption b { font-size:clamp(15px,1.21vw,20px); font-weight:630; letter-spacing:-.03em }
+.card-caption small, .item-row small, .challenge small { font-size:13px; color:var(--muted); font-weight:450; margin-top:5px; display:block }
+.game-card .icon-btn { position:absolute; bottom:2px; right:0; width:34px; height:34px; font-size:14px }
+.game-card .icon-btn:not(.liked) { color:var(--muted) }
+.row-view { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.row-view .game-card { background:#ffffff09; display:flex; align-items:center; padding:8px; justify-content:space-between }
+.row-view .art-button { align-items:center; flex-direction:row; flex:1; min-width:0; justify-content:flex-start }
+.row-view .art-button .cover { width:105px; aspect-ratio:1.5; border-radius:9px; flex:none }
+.row-view .card-caption { overflow:hidden; margin:0 }
+.row-view .icon-btn { position:static; margin-inline:8px }
+.row-view .cover-logo { display:none }
+.row-view .placeholder .app-icon { margin:0 }
+
+/* Activity */
+.stats, .activity-columns, .challenges { display:grid; gap:var(--gap) }
+.stats { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:clamp(30px,5vh,60px) }
+.stat, .recent, .challenge { background:#ffffff0a; border-radius:18px; border:1px solid var(--line) }
+.stat { padding:clamp(20px,2.1vw,42px); display:grid; gap:16px; min-width:0 }
+.stat span { display:flex; align-items:center; font-weight:520; color:#dddde3; gap:.8em; font-size:clamp(13px,1.1vw,19px) }
+.stat .icon { color:var(--accent); width:1.5em; height:1.5em }
+.stat b { font-size:clamp(25px,2.7vw,54px); font-family:var(--heading); font-weight:600; letter-spacing:-.06em }
+.activity-columns { grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(20px,3vw,70px) }
+.activity-columns section { min-width:0 }
+.activity-columns h2 { margin-bottom:18px }
+.challenges { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.challenge { justify-content:space-between; padding:13px 16px; text-align:left; gap:14px; min-width:0 }
+.challenge .thumb { width:57px; height:65px; border-radius:10px; object-fit:cover }
+.challenge>span { flex:1; min-width:0 }
+.challenge>b, .challenge b { font-weight:600; font-size:15px }
+.challenge>.icon { color:#878793 }
+.won>.icon { color:#ffe070 }
+progress { width:100%; height:4px; border:0; background:#ffffff1a; display:block; margin-top:10px; border-radius:20px; overflow:hidden }
+progress::-webkit-progress-bar { background:#ffffff05 }
+progress::-webkit-progress-value { background:var(--accent) }
+progress::-moz-progress-bar { background:var(--accent) }
+.recent { padding:12px }
+.recent .empty>.icon, .library-page .empty>.icon { color:var(--accent); width:35px; height:35px }
+#apps-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:18px; margin-top:22px }
+#apps-grid button { flex-direction:column; gap:10px; min-width:0; padding:10px 6px; border-radius:13px }
+#apps-grid button span { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:14px }
+#apps-grid .app-icon { width:57px; height:57px }
+
+@media(hover:hover) {
+  .chip:hover:not([aria-pressed=true]), .challenge:hover, #apps-grid button:hover, .row-view .game-card:hover { background-color:#ffffff19 }
+  .art-button:hover .cover-img { transform:scale(1.06) }
+}
+@media(max-width:1080px) {
+  .challenges { grid-template-columns:1fr }
+  .activity-columns { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+}
+@media(orientation:portrait) {
+  .library-games:not(.row-view) { grid-template-columns:repeat(var(--port-cols),minmax(0,1fr)) }
+  .activity-columns { grid-template-columns:1fr }
+  .challenges { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:780px) {
+  .row-view { grid-template-columns:1fr }
+  .game-card { border-radius:12px }
+  .game-card .icon-btn { right:-3px; font-size:13px }
+  .chip { padding-inline:13px; font-size:13px; min-height:34px }
+  .filter-tabs { gap:7px }
+  .stat { padding:16px }
+  .activity-columns h2 { font-size:20px }
+  .page-heading .btn { font-size:13px; padding:0 14px; min-height:38px }
+  .page-heading h1 { font-size:25px }
+}
+@media(max-width:640px) {
+  .page { padding-block:14px 28px }
+  .filters { gap:16px; margin-bottom:16px }
+  .filter-tools { gap:6px; --touch:35px; width:100%; flex:0 0 100% }
+  .select-control { gap:6px; padding:0 10px; font-size:12px; min-width:0; flex:1 1 auto }
+  .select-control select { min-width:0; max-width:100%; width:0 }
+  .page-heading h1 { font-size:23px }
+  .count { padding-inline:6px; min-width:24px; height:24px; border-radius:8px; font-size:13px }
+  .library-games:not(.row-view) { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px }
+  .card-caption { margin-right:28px }
+  .card-caption b { font-size:14px }
+  .card-caption small { font-size:12px; margin-top:3px }
+  .art-button { gap:10px }
+  .game-card .icon-btn { bottom:0; right:-5px }
+  .challenges, .activity-columns { grid-template-columns:1fr }
+  .stats { gap:8px }
+  .stat { padding:13px 11px; border-radius:13px; gap:10px }
+  .stat span { font-size:12px; flex-direction:column; align-items:flex-start }
+  .stat b { font-size:20px }
+  #apps-grid { grid-template-columns:repeat(4,1fr); gap:6px }
+  #apps-grid button span { font-size:12px }
+}
+@media (max-width:370px) {
+  .count { display:none }
+  .page-heading h1 { font-size:21px }
+  .stat { padding:12px 8px }
+}
+@media(max-height:575px) and (orientation:landscape) {
+  .page { padding-block:12px 24px }
+  .page-heading { margin-bottom:14px }
+  .page-heading h1 { font-size:22px }
+  .page-heading .btn { min-height:34px }
+  .filters { gap:8px; margin-bottom:15px }
+  .chip { font-size:12px; padding-inline:11px; min-height:32px }
+  .filter-tools { --touch:33px; gap:6px }
+  .select-control { font-size:12px; padding:0 7px; gap:6px }
+  .art-button .cover { aspect-ratio:1.2 }
+  .card-caption { margin-right:24px }
+}
